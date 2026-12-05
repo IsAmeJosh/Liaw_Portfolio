@@ -15,15 +15,25 @@ color: #e8e6e3;
 line-height: 1.6;
 }
 
+/* Menu fixed on the left; links stacked in a column */
 .topbar {
-position: sticky;
+position: fixed;
 top: 0;
+bottom: 0;
+left: 0;
+width: 180px;
 display: flex;
-justify-content: center;
-gap: 32px;
-padding: 14px;
+flex-direction: column;
+gap: 24px;
+padding: 24px 20px;
 background: #1b1e23;
-border-bottom: 2px solid #f2a541;
+border-right: 2px solid #f2a541;
+}
+
+/* Leave room on the left so the menu doesn't cover the content */
+.content {
+margin-left: 180px;
+padding: 0 20px;
 }
 
 .topbar a {
@@ -142,6 +152,15 @@ max-height: 90%;
 
 @media (max-width: 650px) {
 .topbar {
+    position: sticky;
+    bottom: auto;
+    width: 100%;
+    flex-direction: row;
+    justify-content: center;
     gap: 16px;
+}
+
+.content {
+    margin-left: 0;
 }
 }
